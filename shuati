@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>神经病学 · 刷题</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--line:#e3e8ef;--ink:#1f2937;--mute:#6b7280;
+--brand:#2563eb;--soft:#eff6ff;--ok:#16a34a;--okbg:#f0fdf4;--no:#dc2626;--nobg:#fef2f2;--mem:#fffaf0;--meml:#f59e0b;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px;}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px 8px;}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.title{font-weight:700;font-size:16px;flex:1}
+.mini{font-size:12.5px;color:var(--mute)}
+button{font-family:inherit;font-size:13.5px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.15s}
+button:active{transform:scale(.97)}
+button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bar{height:6px;background:#e6ecf5;border-radius:99px;margin-top:8px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#60a5fa,#2563eb);transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(16,24,40,.05)}
+.tagline{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:11.5px;padding:1px 7px;border-radius:6px;border:1px solid transparent}
+.tc{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.tf{background:#f0fdf4;color:#15803d;border-color:#bbf7d0}
+.ts{background:#f1f5f9;color:#475569;border-color:#e2e8f0}
+.q{font-size:16px;font-weight:600;line-height:1.8;margin:0 0 14px}
+.q b{color:var(--brand)}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:15px;line-height:1.6}
+.opt b{flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:#f1f5f9;color:#475569;display:flex;align-items:center;justify-content:center;font-size:13px}
+.opt.right{border-color:#86efac;background:var(--okbg)}
+.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:#fca5a5;background:var(--nobg)}
+.opt.wrong b{background:var(--no);color:#fff}
+.opt.locked{pointer-events:none}
+.fill{display:flex;gap:8px}
+.fill input{flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:11px;font-size:16px;outline:none;font-family:inherit;background:#fff;color:var(--ink)}
+.fill input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.res{margin-top:14px;padding:12px 14px;border-radius:11px;font-size:14.5px}
+.res.ok{background:var(--okbg);border-left:4px solid var(--ok)}
+.res.no{background:var(--nobg);border-left:4px solid var(--no)}
+.res h5{margin:0 0 6px;font-size:15px}
+.res .ans{font-weight:700;margin-bottom:6px}
+.res .ex{color:#334155}
+.res .src{margin-top:6px;font-size:12.5px;color:var(--mute)}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav button{flex:1;padding:12px;font-size:15px;border-radius:12px}
+.nav .primary{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+.nav .ghost{flex:0 0 96px}
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;z-index:50;align-items:flex-end}
+.mask.show{display:flex}
+.sheet{background:#fff;width:100%;max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 20px;animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet h4{margin:0 0 4px;font-size:16px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mute);margin:8px 0 12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.gi{padding:9px 0;border-radius:9px;font-size:13.5px;text-align:center;border:1px solid var(--line);background:#fff;cursor:pointer}
+.gi.right{background:var(--okbg);border-color:#86efac;color:#15803d}
+.gi.wrong{background:var(--nobg);border-color:#fca5a5;color:#b91c1c}
+.gi.cur{outline:2px solid var(--brand);font-weight:700}
+.sheet-ft{display:flex;gap:10px;margin-top:14px}
+.sheet-ft button{flex:1;padding:11px}
+.summary{text-align:center;padding:24px 16px}
+.summary .big{font-size:34px;font-weight:800;color:var(--brand)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="row">
+    <div class="title">神经病学 · 刷题</div>
+    <span class="mini" id="prog">1 / 1</span>
+    <span class="mini" id="score">✓0 ✗0</span>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button id="modeSeq" class="on">顺序刷题</button>
+    <button id="modeRand">随机刷题</button>
+    <button id="btnCard">答题卡</button>
+    <button id="btnReset">重来</button>
+  </div>
+  <div class="bar"><i id="pbar"></i></div>
+</header>
+
+<main id="app"></main>
+
+<div class="mask" id="mask">
+  <div class="sheet">
+    <h4>答题卡</h4>
+    <div class="legend">
+      <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1"></i>未答</span>
+      <span><i class="dot" style="background:#86efac"></i>答对</span>
+      <span><i class="dot" style="background:#fca5a5"></i>答错</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="sheet-ft">
+      <button id="btnWrong">只做错题</button>
+      <button id="btnClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ 章节名 ============ */
+const SEC={1:'弥漫性病变的病因',2:'三叉神经痛',3:'特发性面神经麻痹',4:'吉兰-巴雷综合征',5:'急性脊髓炎',6:'短暂性脑缺血发作',7:'脑血管病（梗死与出血）',8:'多发性硬化',9:'帕金森病',10:'癫痫',11:'偏头痛',12:'阿尔茨海默病',13:'重症肌无力',14:'肌萎缩侧索硬化',15:'多系统萎缩',16:'肌力分级',17:'腰椎穿刺定位',18:'影像学检查',19:'震颤与不自主运动',20:'感觉障碍',21:'神经系统的组成',22:'定位诊断与定性诊断'};
+
+/* ============ 题库 ============
+   t:'c' 选择题(o 选项, a 正确下标) ; t:'f' 填空题(a 可接受答案数组)  e=解析原文 */
+const BANK=[
+/* 1 */
+{t:'c',s:1,q:'下列属于弥漫性病变的是：',o:['桡神经麻痹','特发性面神经麻痹','多发性神经病','横贯性脊髓炎'],a:2,e:'弥漫性病变：病变侵犯脑、周围神经或肌肉等两侧对称的结构，举例中毒性或代谢性脑病、多发性神经病、周期性瘫痪。'},
+{t:'c',s:1,q:'亚急性联合变性属于哪种病变分型？',o:['局灶性病变','多灶性病变','系统性病变','弥漫性病变'],a:2,e:'系统性病变：选择性损害某些功能系统或传导束（运动神经元病、亚急性联合变性）。'},
+{t:'c',s:1,q:'下列符合血管性疾病神经损害起病特点的是：',o:['多有感染史，常伴发热、血沉异常','起病急剧，数分钟至数天达高峰，多有卒中危险因素','起病缓慢、逐渐加重，常有颅内压增高与局灶定位症状','儿童和青春期起病，缓慢进行性发展'],a:1,e:'血管性：起病急剧，数分钟至数天达高峰，多有卒中危险因素。'},
+/* 2 */
+{t:'f',s:2,q:'三叉神经痛疼痛局限于一支或两支分布区，其中以______支最多见，其次为上颌支，多为单侧。',a:['下颌','下颌支'],e:'疼痛局限于一支或两支分布区，下颌支最多见，其次上颌支，多为单侧。'},
+{t:'f',s:2,q:'口角、鼻翼、颊部或舌部为敏感区，轻触即可诱发疼痛，称为______。',a:['扳机点'],e:'口角、鼻翼、颊部或舌部为敏感区，轻触诱发，称扳机点。'},
+{t:'f',s:2,q:'严重者出现面肌反射性抽搐、口角牵向患侧，伴面红、流泪、流涎，称为「______」。',a:['痛性抽搐'],e:'严重者面肌反射性抽搐、口角牵向患侧，伴面红、流泪、流涎，称「痛性抽搐」。'},
+{t:'c',s:2,q:'诊断继发性三叉神经痛的首选工具是：',o:['CT','MRI','脑电图','腰椎穿刺'],a:1,e:'MRI 是诊断继发性三叉神经痛的首选工具。'},
+{t:'c',s:2,q:'关于舌咽神经痛，下列所述正确的是：',o:['疼痛位于三叉神经第2、3支分布区','局部喷涂4%可卡因或1%丁卡因可阻止发作','神经系统检查必有角膜反射迟钝','冷热刺激牙齿可诱发'],a:1,e:'舌咽神经痛：局限于扁桃体、舌根、咽及耳道深部，吞咽、讲话、咳嗽、呵欠诱发，局部喷涂4%可卡因或1%丁卡因可阻止发作。'},
+{t:'f',s:2,q:'三叉神经痛首选药物是______（初始治疗黄金标准）。',a:['卡马西平'],e:'一线药物为卡马西平和奥卡西平；卡马西平为首选、初始治疗黄金标准。'},
+{t:'f',s:2,q:'卡马西平最大剂量不超过______g/d，以最低有效量维持（一般0.6~0.8g/d）。',a:['1.0','1'],e:'首次0.1g每日2次，以后每日增加0.1g，最大不超过1.0g/d，以最低有效量维持（一般0.6~0.8g/d），有效率70%~80%。'},
+/* 3 */
+{t:'f',s:3,q:'特发性面神经麻痹又称面神经炎或贝尔麻痹，是______内面神经急性非特异性炎症所致的周围性面瘫。',a:['茎乳孔'],e:'定义：又称面神经炎或贝尔麻痹，是茎乳孔内面神经急性非特异性炎症所致的周围性面瘫。'},
+{t:'c',s:3,q:'关于「Bell现象」，描述正确的是：',o:['闭眼时患侧眼球向外上方转动露出白色巩膜','闭眼时患侧眼球向内下方转动','睡眠时眼睑闭合不全','眼球固定于外下方'],a:0,e:'眼裂不能闭合或闭合不全，闭眼时患侧眼球向外上方转动露出白色巩膜，称Bell现象。'},
+{t:'f',s:3,q:'病变波及______时出现同侧舌前2/3味觉减退或消失。',a:['鼓索神经','鼓索'],e:'病变波及鼓索神经：同侧舌前2/3味觉减退或消失。'},
+{t:'f',s:3,q:'镫骨肌支以上受累表现为同侧______。',a:['听觉过敏'],e:'镫骨肌支以上受累：同侧听觉过敏。'},
+{t:'f',s:3,q:'膝状神经节受累时，除面瘫、味觉障碍、听觉过敏外，还有外耳道及耳郭带状疱疹，称为______综合征。',a:['Hunt','hunt','亨特'],e:'膝状神经节受累：除面瘫、味觉障碍、听觉过敏外，同侧唾液、泪腺分泌障碍，耳内及耳后疼痛，外耳道及耳郭带状疱疹，称Hunt综合征。'},
+{t:'c',s:3,q:'关于特发性面神经麻痹的预后，正确的是：',o:['多数在1周内完全恢复','大多数预后良好，2~4周开始恢复，3~4个月完全恢复','多数遗留永久性面瘫','仅约10%患者可恢复'],a:1,e:'大多数预后良好，2~4周开始恢复，3~4个月完全恢复；部分遗留面肌无力、联带运动、面肌痉挛或鳄鱼泪现象。'},
+/* 4 */
+{t:'f',s:4,q:'吉兰-巴雷综合征特征性的脑脊液改变为______。',a:['蛋白-细胞分离','蛋白细胞分离','蛋白-细胞分离现象'],e:'脑脊液：蛋白-细胞分离为特征之一，2~4周蛋白不同程度升高，较少超过1.0g/L，白细胞一般＜10×10⁶/L，糖及氯化物正常。'},
+{t:'f',s:4,q:'GBS 脑脊液蛋白升高多在发病______周出现。',a:['2~4','2-4','2～4','2至4'],e:'多在发病2~4周出现，蛋白较少超过1.0g/L，白细胞一般＜10×10⁶/L。'},
+{t:'c',s:4,q:'GBS 最常见的亚型是：',o:['AIDP','AMAN','AMSAN','米勒-费希尔综合征（MFS）'],a:0,e:'亚型：AIDP（最常见，经典型）、AMAN、AMSAN、米勒-费希尔综合征（MFS）、ASN。'},
+{t:'f',s:4,q:'10~14天内无力由下肢上升到躯干、上肢或累及脑神经，称为______上升性麻痹。',a:['Landry','landry','兰德里'],e:'10~14天内无力由下肢上升到躯干、上肢或累及脑神经称Landry上升性麻痹。'},
+{t:'c',s:4,q:'以腹泻为前驱事件的GBS患者，空肠弯曲菌感染率可达：',o:['50%','65%','85%','95%'],a:2,e:'以腹泻为前驱者空肠弯曲菌感染率可达85%。'},
+{t:'f',s:4,q:'IVIg 剂量为______mg/(kg·d)，每日1次，连用3~5日。',a:['400'],e:'IVIg 有条件者尽早应用，400mg/(kg·d)每日1次连用3~5日。'},
+{t:'c',s:4,q:'关于GBS的免疫治疗，正确的是：',o:['肾上腺皮质激素单独应用有明确疗效','IVIg 为首选，急性重症可选择血浆置换','IVIg 后建议再用血浆置换','血浆置换疗效明显优于IVIg'],a:1,e:'IVIg与PE均有效且疗效无差异；IVIg为首选，急性重症可选择PE，IVIg后不建议再用PE；激素单独应用无明确疗效。'},
+{t:'c',s:4,q:'若病情在4周后仍进展，或复发2次以上，应诊断为：',o:['复发型GBS','慢性炎性脱髓鞘性多发性神经病（CIDP）','急性脊髓炎','米勒-费希尔综合征'],a:1,e:'慢性炎性脱髓鞘性多发性神经病（CIDP）：病情在4周后仍进展，或复发2次以上。'},
+/* 5 */
+{t:'c',s:5,q:'急性脊髓炎的特征性表现是：',o:['病损水平以下肢体瘫痪、传导束性感觉障碍和尿便障碍','对称性弛缓性瘫痪、无感觉障碍','双侧面瘫伴肢体无力','一侧肢体震颤伴肌张力增高'],a:0,e:'以病损水平以下肢体瘫痪、传导束性感觉障碍和尿便障碍为特征。'},
+{t:'f',s:5,q:'急性期大剂量甲泼尼龙短程冲击：500~1000mg静脉滴注每日1次，连用______次。',a:['3~5','3-5','3～5'],e:'急性期大剂量甲泼尼龙短程冲击，500~1000mg静脉滴注每日1次连用3~5次。'},
+{t:'f',s:5,q:'大剂量免疫球蛋白：成人______g/(kg·d)，连用3~5日为一疗程。',a:['0.4'],e:'成人0.4g/(kg·d)，一般每日20g左右；儿童200~400mg/(kg·d)，静脉滴注每日1次，连用3~5日为一疗程。'},
+/* 6 */
+{t:'f',s:6,q:'TIA 时间定义：症状一般＜______小时，最长＜24小时，且无明确责任病灶。',a:['1','一'],e:'由血管原因所致突发性局限性神经功能（脑/脊髓或视网膜）障碍，症状一般＜1小时，最长＜24小时，且无明确责任病灶。'},
+{t:'c',s:6,q:'TIA 的组织学定义强调的是：',o:['症状持续时间少于10分钟','不伴有急性梗死','必须有头颅MRI异常','症状可持续超过24小时'],a:1,e:'组织学定义：由脑、脊髓或视网膜缺血引起的短暂性神经功能障碍，不伴有急性梗死。'},
+{t:'c',s:6,q:'「跌倒发作」属于哪个系统的TIA特殊综合征？',o:['颈内动脉系统','大脑中动脉区','椎-基底动脉系统','大脑前动脉区'],a:2,e:'椎-基底动脉系统特殊综合征：跌倒发作（转头/仰头下肢突然失张力跌倒，无意识丧失，可很快站起）。'},
+{t:'f',s:6,q:'频繁发作者______小时内发生缺血性脑卒中概率可达50%。',a:['48'],e:'频繁发作者48小时内发生缺血性脑卒中概率可达50%。'},
+{t:'c',s:6,q:'短暂性全面遗忘症的特点是：',o:['短时记忆丧失、定向障碍，但谈话、书写、计算能力正常','伴意识丧失和肢体抽搐','遗忘持续数天不恢复','伴对侧偏瘫'],a:0,e:'短暂性全面遗忘症：短时记忆丧失、定向障碍，谈话书写计算能力正常。'},
+/* 7 */
+{t:'c',s:7,q:'脑血栓形成的基本病因是：',o:['脑动脉粥样硬化','高血压','脑淀粉样血管病','颅内动脉瘤'],a:0,e:'血管壁病变、血液成分和血流动力学改变是主要原因；动脉硬化是基本病因，特别是脑动脉粥样硬化。'},
+{t:'c',s:7,q:'原发性脑出血最主要的病因是：',o:['脑淀粉样血管变性','高血压','动脉瘤破裂','口服抗凝药'],a:1,e:'高血压是原发性脑出血最常见危险因素……最主要病因：高血压。'},
+{t:'f',s:7,q:'壳核出血最常见，典型「三偏」：对侧偏瘫、偏身感觉缺失和______。',a:['同向性偏盲','偏盲'],e:'壳核出血最常见（约50%~60%），典型「三偏」：对侧偏瘫、偏身感觉缺失、同向性偏盲。'},
+{t:'f',s:7,q:'脑出血CT首选，血肿呈圆形或卵圆形均匀高密度区，边界清楚，CT值______Hu。',a:['50~80','50-80','50～80'],e:'CT首选，血肿呈圆形或卵圆形均匀高密度区，边界清楚（CT值50~80Hu）。'},
+{t:'f',s:7,q:'脑血栓形成超早期溶栓治疗时间窗一般不超过______小时。',a:['6','六'],e:'治疗原则：超早期溶栓（时间窗一般不超过6小时）、抗血小板、神经保护及早期康复。'},
+{t:'c',s:7,q:'脑出血的脑脊液特点是：',o:['压力正常，外观无色透明','压力增高，多呈血性','压力降低，细胞数增多','压力正常，糖含量降低'],a:1,e:'脑脊液：压力增高，多呈血性（脑血栓形成为压力正常、外观无色透明、细胞数正常）。'},
+/* 8 */
+{t:'f',s:8,q:'多发性硬化的病灶具有时间和______多发的特点。',a:['空间'],e:'以亚急性起病多见，病灶具有时间和空间多发的特点。'},
+{t:'c',s:8,q:'多发性硬化的好发人群是：',o:['儿童','青壮年（20~40岁），女性多见','老年男性','婴幼儿'],a:1,e:'好发青壮年（20~40岁），女性多见。'},
+{t:'f',s:8,q:'Charcot 三联征：眼震、______、吟诗样语言。',a:['意向性震颤'],e:'Charcot三联征（眼震、意向性震颤、吟诗样语言）仅见于部分晚期患者。'},
+{t:'f',s:8,q:'屈颈时诱发自后颈部沿脊柱向下放射至大腿或足部的刺痛/闪电样感觉，称为______征。',a:['Lhermitte','lhermitte','莱尔米特'],e:'Lhermitte征：屈颈诱发刺痛/闪电样感觉，自后颈部沿脊柱向下放射至大腿或足部。'},
+{t:'c',s:8,q:'MS 最常见的临床分型是：',o:['继发进展型','原发进展型','复发缓解型','良性型'],a:2,e:'复发缓解型（RRMS，最常见，80%~85%最初为本型，明显复发-缓解）。'},
+/* 9 */
+{t:'f',s:9,q:'帕金森病静止性震颤典型表现为「______」样动作，频率每秒4~6次。',a:['搓丸','搓丸样'],e:'静止性震颤：典型「搓丸样」动作，频率每秒4~6次；静止时出现，精神紧张加剧，随意运动减轻，睡眠消失。'},
+{t:'f',s:9,q:'被动运动时阻力始终均匀一致，似弯曲软铅管，称「______强直」。',a:['铅管样'],e:'伸肌屈肌张力同时增高，被动运动阻力始终均匀一致，似弯曲软铅管，称「铅管样强直」。'},
+{t:'f',s:9,q:'伴震颤时均匀阻力上出现断续停顿，如齿轮转动，称「______强直」。',a:['齿轮样'],e:'伴震颤时均匀阻力上出现断续停顿，如齿轮转动，称「齿轮样强直」。'},
+{t:'f',s:9,q:'帕金森病面部表情肌活动减少呈「______」，书写字愈写愈小称「小字征」。',a:['面具脸'],e:'运动迟缓：面部表情肌活动减少呈「面具脸」；精细动作困难，书写字愈写愈小为「小字征」。'},
+{t:'f',s:9,q:'左旋多巴对______有特殊疗效，是最重要的治疗药物和标准疗法。',a:['运动迟缓'],e:'左旋多巴……改善所有临床症状，对运动迟缓有特殊疗效，是最重要的治疗药物和标准疗法。'},
+{t:'f',s:9,q:'美多芭是左旋多巴加______的复方制剂（息宁为左旋多巴加卡比多巴）。',a:['苄丝肼'],e:'复方左旋多巴主要有美多芭（左旋多巴加苄丝肼）和息宁（左旋多巴加卡比多巴）。'},
+{t:'c',s:9,q:'帕金森病的用药原则是：',o:['尽早足量使用左旋多巴、快速加量','「细水长流，不求全效」，从小剂量开始、缓慢递增、剂量滴定','症状缓解后即可停药','药物无效时首选手术治疗'],a:1,e:'坚持「细水长流，不求全效」，以最小剂量获满意疗效；坚持「low」「slow」，从小剂量开始、缓慢递增、剂量滴定；不宜突然停药。'},
+/* 10 */
+{t:'f',s:10,q:'癫痫发作的共同临床特征是发作性、短暂性、______和刻板性。',a:['重复性'],e:'发作共同临床特征：发作性、短暂性、重复性、刻板性。'},
+{t:'c',s:10,q:'单纯部分性发作的特点是：',o:['有意识障碍','无意识障碍','必有自动症','必然继发全面性发作'],a:1,e:'单纯部分性发作：无意识障碍，可为运动、感觉、自主神经、精神症状性发作。'},
+{t:'f',s:10,q:'2016年ILAE将「部分性」改为「______」。',a:['局灶性'],e:'2016年ILAE将「部分性」改为「局灶性」，删除「简单/复杂部分性」「先兆」「惊厥」等术语。'},
+{t:'f',s:10,q:'诊断癫痫发作和癫痫最重要的手段是______。',a:['脑电图','EEG','eeg'],e:'EEG反映大脑电活动，是诊断癫痫发作和癫痫最重要的手段。'},
+{t:'f',s:10,q:'全面强直阵挛发作完全控制______年后可考虑撤药。',a:['4~5','4-5','4～5'],e:'全面强直阵挛、强直、阵挛发作完全控制4~5年后可撤药。'},
+{t:'f',s:10,q:'全面强直阵挛发作持续______分钟以上即应考虑为癫痫持续状态。',a:['5','五'],e:'新观点：全面强直阵挛发作持续5分钟以上即可能导致神经元损伤，超过5分钟考虑癫痫持续状态。'},
+{t:'f',s:10,q:'癫痫持续状态控制发作首选药物是______静脉注射（成人首次10~20mg）。',a:['地西泮','安定'],e:'控制发作药物：地西泮首选（成人首次10~20mg静注，速度＜2~5mg/min，15分钟不控制可重复）。'},
+/* 11 */
+{t:'f',s:11,q:'偏头痛发作一般持续______小时。',a:['4~72','4-72','4～72'],e:'以反复发作的一侧或双侧、中重度、搏动性头痛为特征，一般持续4~72小时，常伴恶心、呕吐及畏光等。'},
+{t:'c',s:11,q:'无先兆偏头痛（普通型）约占全部偏头痛的：',o:['10%','30%','50%','80%'],a:3,e:'无先兆偏头痛（普通型）最常见，约占80%。'},
+{t:'c',s:11,q:'有先兆偏头痛中最常见的先兆类型是：',o:['视觉先兆','感觉先兆','运动先兆','语言先兆'],a:0,e:'视觉先兆最常见约占90%，不包括运动无力。'},
+{t:'c',s:11,q:'典型先兆的四期顺序是：',o:['先兆期→前驱期→头痛期→头痛后期','前驱期→先兆期→头痛期→头痛后期','头痛期→先兆期→前驱期→头痛后期','前驱期→头痛期→先兆期→头痛后期'],a:1,e:'典型先兆分四期：前驱期→先兆期→头痛期→头痛后期。'},
+/* 12 */
+{t:'f',s:12,q:'阿尔茨海默病是以______起病和进行性认知功能损害为特征的原发性神经变性病。',a:['隐匿'],e:'以隐匿起病和进行性认知功能损害为临床特征的原发性神经变性病，是最常见的痴呆原因。'},
+{t:'f',s:12,q:'AD 记忆障碍常为首发和突出症状，早期以______记忆受损为主。',a:['近','近记忆','近记忆力'],e:'早期以近记忆力受损为主，进展后远记忆亦受损。'},
+{t:'f',s:12,q:'傍晚认知和精神症状加重、晨起相对清醒的现象称为「______现象」。',a:['日落','日落现象'],e:'部分有日落现象（傍晚认知和精神症状加重，晨起相对清醒）。'},
+{t:'f',s:12,q:'胆碱酯酶抑制剂中第二代、睡前5mg维持、4~6周后可加至10mg的药物是______。',a:['多奈哌齐'],e:'多奈哌齐（第二代，睡前5mg维持，4~6周后加至10mg）。'},
+{t:'c',s:12,q:'关于美金刚，正确的是：',o:['属胆碱酯酶抑制剂，用于轻度AD','是NMDA受体拮抗剂，适用于中度及重度AD','应与多奈哌齐同时起始联用','主要不良反应为严重肝损害'],a:1,e:'美金刚：中度亲和性非竞争性NMDA受体拮抗剂，适用于中度及重度AD，成人每日最大维持20mg，前3周每周递增5mg滴定。'},
+/* 13 */
+{t:'f',s:13,q:'重症肌无力主要累及神经肌肉接头（NMJ）突触______膜乙酰胆碱受体。',a:['后','后膜'],e:'累及神经肌肉接头（NMJ）突触后膜乙酰胆碱受体（AChR），主要由AChR抗体介导……'},
+{t:'f',s:13,q:'MG 肌无力下午或傍晚劳累后加重，晨起或休息后减轻，呈「______」。',a:['晨轻暮重'],e:'肌无力下午或傍晚劳累后加重，晨起或休息后减轻，呈「晨轻暮重」。'},
+{t:'f',s:13,q:'MG 眼外肌麻痹可出现上睑下垂、复视，但______不受累。',a:['瞳孔括约肌'],e:'一侧或双侧眼外肌麻痹（上睑下垂、斜视、复视），严重者眼球运动受限甚至固定，但瞳孔括约肌不受累。'},
+{t:'c',s:13,q:'肌注新斯的明后肌无力症状反而加重，应考虑：',o:['肌无力危象','胆碱能危象','反拗危象','危象前期'],a:1,e:'胆碱能危象：很少见，ChEI过量引起，除肌无力加重外伴明显胆碱能中毒症状，肌注新斯的明后症状加重。'},
+{t:'f',s:13,q:'溴吡斯的明成人每次60~120mg，每日3~6次，应于饭前______分钟服用。',a:['30~40','30-40','30～40'],e:'ChEI（溴吡斯的明最常用，片剂60mg，成人每次60~120mg每日3~6次，饭前30~40分钟服）。'},
+{t:'f',s:13,q:'低频重复神经电刺激波幅递减______%以上提示MG。',a:['10'],e:'低频重复神经电刺激波幅递减10%以上；单纤维肌电图「颤抖」增宽。'},
+/* 14 */
+{t:'c',s:14,q:'肌萎缩侧索硬化的特征是：',o:['仅有下运动神经元损害','仅有上运动神经元损害','肢体和延髓上、下运动神经元损害并存','以感觉障碍为主'],a:2,e:'无论最初累及上或下运动神经元，最后均表现肢体和延髓上、下运动神经元损害并存。'},
+{t:'c',s:14,q:'ALS 中下列说法正确的是：',o:['早期即出现客观感觉障碍','眼外肌明显受累出现复视','即使脑干功能严重障碍，眼外肌也不受累，不累及括约肌','早期即出现尿失禁'],a:2,e:'即使脑干功能严重障碍，眼外肌也不受累，不累及括约肌；可有主观感觉异常，但即使晚期也无客观感觉障碍。'},
+/* 15 */
+{t:'c',s:15,q:'多系统萎缩 MSA-P 型是指：',o:['以帕金森病样症状为主','以小脑症状为主','以认知障碍为主','以感觉障碍为主'],a:0,e:'分MSA-P型（帕金森病样症状为主）和MSA-C型（小脑症状为主）。'},
+{t:'f',s:15,q:'MSA 自主神经受累：男性最早出现的症状是______。',a:['勃起功能障碍','性功能障碍'],e:'勃起功能障碍是男性最早出现症状，女性最早出现症状是尿失禁。'},
+{t:'f',s:15,q:'MSA 卧立位血压：站立3分钟内收缩压下降≥______mmHg和/或舒张压下降≥15mmHg，心率无明显变化为阳性。',a:['30'],e:'站立3分钟内收缩压下降≥30mmHg和/或舒张压下降≥15mmHg，心率无明显变化为阳性。'},
+/* 16 */
+{t:'f',s:16,q:'肌力3级：肢体能抵抗自身重力离开床面做主动运动，但不能抵抗______。',a:['阻力'],e:'3级：肢体能抵抗自身重力离开床面做主动运动，但不能抵抗阻力。'},
+{t:'c',s:16,q:'肌力2级的判定标准是：',o:['肌肉可收缩但不能产生动作','能在床面上移动但不能抵抗自身重力（不能抬离床面）','能抗重力但不能抗阻力','能对抗阻力但未达正常'],a:1,e:'2级：肢体能在床面上移动，但不能抵抗自身重力，即不能抬离床面。'},
+{t:'f',s:16,q:'肌力0级：完全瘫痪，肌肉______。',a:['无收缩','收缩消失'],e:'0级：完全瘫痪，肌肉无收缩。'},
+/* 17 */
+{t:'f',s:17,q:'腰椎穿刺常规自______椎间隙进针（L2-S1间隙均可）。',a:['L3-L4','L3~L4','L3-4','L3-L4椎间隙'],e:'自L3-L4椎间隙（L2-S1间隙均可）穿刺；穿刺针与床面平行并稍向头侧倾斜。'},
+{t:'f',s:17,q:'成人侧卧位脑脊液正常压力为______mmH2O。',a:['80~180','80-180','80～180'],e:'成人侧卧位正常压力80~180mmH2O；＞200mmH2O提示颅内压增高，＜80mmH2O提示颅内压降低。'},
+{t:'f',s:17,q:'腰椎穿刺术后需平卧______小时。',a:['4~6','4-6','4～6'],e:'术后平卧4~6小时。'},
+{t:'c',s:17,q:'脑脊液压力＞200mmH2O提示：',o:['颅内压增高','颅内压降低','正常','蛛网膜下腔梗阻'],a:0,e:'＞200mmH2O提示颅内压增高，＜80mmH2O提示颅内压降低。'},
+/* 18 */
+{t:'c',s:18,q:'头颈部血管病变（动脉瘤、血管畸形、颈动脉狭窄）诊断的「金标准」是：',o:['CTA','MRA','DSA','MRI'],a:2,e:'DSA仍是头颈部血管病变如颅内动脉瘤、血管畸形及颈动脉狭窄等的「金标准」。'},
+{t:'c',s:18,q:'疑为脑出血时首选检查是：',o:['颅脑CT','DWI','MRA','腰穿'],a:0,e:'颅脑CT：疑为脑出血首选，血肿呈均匀高密度区。'},
+{t:'f',s:18,q:'DWI 用于缺血性脑血管病早期诊断，可发现______小时内的缺血改变。',a:['2','两'],e:'DWI用于缺血性脑血管病早期诊断，可发现2小时内缺血改变。'},
+{t:'f',s:18,q:'颅内静脉窦血栓形成的诊断首选影像学方法是______。',a:['MRV'],e:'MRV清晰显示颅内静脉窦，用于静脉窦血栓形成诊断。'},
+/* 19 */
+{t:'c',s:19,q:'静止性震颤的频率为：',o:['1~2次/秒','3~6次/秒','7~10次/秒','10~12次/秒'],a:1,e:'静止性震颤：频率3~6次/秒；手指搓丸样，紧张加重、随意运动减轻、睡眠消失，是帕金森病特征性体征。'},
+{t:'c',s:19,q:'意向性震颤常见于：',o:['小脑病变（尤其齿状核）','丘脑底核病变','基底节病变','脊髓后索病变'],a:0,e:'意向性震颤：小脑病变（尤其齿状核病变）引起活动时动作性震颤，动作越接近目标震颤越明显。'},
+{t:'c',s:19,q:'特发性震颤的特点是：',o:['静息时最明显，睡眠消失','姿势性或动作性震颤，饮酒或服普萘洛尔可显著减轻','伴肌张力铅管样强直','表现为蚓爬行样扭转'],a:1,e:'特发性震颤表现姿势性或动作性震颤，主要见于上肢远端，饮酒或服普萘洛尔可显著减轻。'},
+{t:'c',s:19,q:'偏侧投掷症的病变部位是：',o:['丘脑底核或联系路径','齿状核','脊髓前角','后索'],a:0,e:'偏侧投掷症：丘脑底核或联系路径受损，肢体抛掷样不随意运动，影响一侧躯体；仅觉醒状态出现，睡眠停止。'},
+{t:'c',s:19,q:'手足徐动症的典型描述是：',o:['快速、不规则、粗大动作','缓慢如蚯蚓爬行样扭转蠕动，伴远端过度伸张','突发性肌肉抽动伴秽语','静止时搓丸样动作'],a:1,e:'手足徐动症：肢体远端游走性肌张力增高或减低动作，缓慢如蚯蚓爬行样扭转蠕动，伴远端过度伸张。'},
+/* 20 */
+{t:'c',s:20,q:'「感觉过度」最常见于：',o:['丘脑损害','脊髓后索','周围神经末梢','小脑'],a:0,e:'感觉过度：对痛性刺激夸大反应，阈值增高、不立即疼痛，潜伏期长、刺激暴发扩散、有「后作用」，常见丘脑损害。'},
+{t:'c',s:20,q:'末梢型感觉障碍的典型表现是：',o:['双侧对称、四肢末梢手套袜套样感觉障碍','单侧节段性感觉障碍','交叉性感觉障碍','节段性分离性感觉障碍'],a:0,e:'末梢型：双侧对称、四肢末梢为主的手套袜套样感觉障碍，各种感觉均障碍，远端重于近端、下肢重于上肢。'},
+{t:'c',s:20,q:'出现「病灶同侧节段性分离性感觉障碍（痛温觉障碍、触觉大致正常、深感觉保存）」提示：',o:['后根型','后角型','内囊型','皮质型'],a:1,e:'后角型：病灶同侧节段性分离性感觉障碍，痛温觉障碍、触觉大致正常、深感觉保存。'},
+{t:'c',s:20,q:'延髓病变引起同侧面部与对侧肢体痛温觉缺失，属于：',o:['内囊型','丘脑型','脑干型（交叉性感觉障碍）','末梢型'],a:2,e:'脑干型：延髓病变同侧三叉神经分布区痛温觉缺失与对侧上下肢及躯干所有感觉缺失（交叉性感觉障碍）。'},
+{t:'c',s:20,q:'内囊型感觉障碍常伴偏瘫和偏盲，称为：',o:['三偏综合征','分离性感觉障碍','交叉性感觉障碍','Romberg征'],a:0,e:'内囊型：病灶对侧偏身（含面部）感觉缺失或减退，常伴偏瘫和偏盲，即「三偏」综合征。'},
+/* 21 */
+{t:'f',s:21,q:'周围神经系统包括12对脑神经和______对脊神经。',a:['31'],e:'周围神经系统：包括12对脑神经和31对脊神经。'},
+{t:'c',s:21,q:'31对脊神经的组成是：',o:['颈8、胸12、腰5、骶5、尾1','颈7、胸12、腰5、骶5、尾2','颈8、胸11、腰6、骶5、尾1','颈8、胸12、腰4、骶6、尾1'],a:0,e:'脊神经31对：颈8、胸12、腰5、骶5、尾1。'},
+/* 22 */
+{t:'f',s:22,q:'定位诊断即解剖诊断，初步确定病变的______部位。',a:['解剖'],e:'定位诊断：依据神经解剖学及生理病理学等基础理论……初步确定病变的解剖部位。'},
+{t:'c',s:22,q:'关于定位诊断，下列说法错误的是：',o:['并非所有体征均有定位意义','变化的体征不一定反映真实病损部位','应排除先天性异常体征','必须解释全部体征才算完成定位'],a:3,e:'注意：并非所有体征均有定位意义；变化的体征不一定反映真实病损部位；排除先天性异常体征；不要忽略无症状的病损。'},
+{t:'f',s:22,q:'定性诊断即病因、病理诊断，确定病变的______。',a:['性质'],e:'定性即病因、病理诊断，确定病变性质；定位即解剖诊断，确定病变部位。'}
+];
+
+/* ============ 逻辑 ============ */
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+let mode='seq', order=BANK.map((_,i)=>i), idx=0;
+const rec=new Map();   // key: BANK下标 -> {ok, pick, val}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function norm(s){
+  return String(s).replace(/[\s\u3000]/g,'')
+    .replace(/[，。、；：？！“”‘’（）()「」《》]/g,'')
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248))
+    .replace(/[～—–－]/g,'-').replace(/×/g,'x').toLowerCase();
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function setOrder(list){
+  order=list; const i=order.findIndex(k=>!rec.has(k));
+  idx=i<0?0:i; draw();
+}
+function setMode(m){
+  mode=m;
+  $('modeSeq').classList.toggle('on',m==='seq');
+  $('modeRand').classList.toggle('on',m==='rand');
+  const l=BANK.map((_,i)=>i); if(m==='rand') shuffle(l);
+  setOrder(l); closeCard();
+}
+
+/* ---------- 渲染 ---------- */
+function draw(){
+  const total=order.length;
+  if(!total){ app.innerHTML='<div class="card"><div class="summary">当前没有题目。</div></div>'; return; }
+  const qi=order[idx], q=BANK[qi], r=rec.get(qi);
+  const okN=[...rec.values()].filter(v=>v.ok).length, noN=rec.size-okN;
+  $('prog').textContent=(idx+1)+' / '+total;
+  $('score').textContent='✓'+okN+' ✗'+noN;
+  $('pbar').style.width=(rec.size/total*100)+'%';
+
+  let body='';
+  if(q.t==='c'){
+    body='<div class="opts">'+q.o.map((o,i)=>{
+      let cls='opt';
+      if(r){cls+=' locked';
+        if(i===q.a) cls+=' right';
+        else if(i===r.pick) cls+=' wrong';
+      }
+      return `<button class="${cls}" data-pick="${i}"><b>${'ABCD'[i]}</b><span>${o}</span></button>`;
+    }).join('')+'</div>';
+  }else{
+    body=`<div class="fill"><input id="fillIn" type="text" placeholder="输入答案…" autocomplete="off" autocapitalize="off" spellcheck="false" value="${r?esc(r.val):''}" ${r?'disabled':''}>
+      ${r?'':'<button id="btnSubmit" class="primary" style="background:#2563eb;color:#fff;border-color:#2563eb;padding:0 16px">提交</button>'}</div>`;
+  }
+
+  let res='';
+  if(r){
+    const correct = q.t==='c' ? 'ABCD'[q.a]+'. '+q.o[q.a] : q.a[0];
+    res=`<div class="res ${r.ok?'ok':'no'}">
+      <h5>${r.ok?'✅ 回答正确':'❌ 回答错误'}</h5>
+      <div class="ans">正确答案：${esc(correct)}</div>
+      ${r.ok?'':`<div class="ans" style="font-weight:400;color:#64748b">你的答案：${esc(q.t==='c'?('ABCD'[r.pick]+'. '+q.o[r.pick]):r.val)}</div>`}
+      <div class="ex">【解析】${esc(q.e)}</div>
+      <div class="src">出处：第${q.s}条 ${SEC[q.s]}</div>
+    </div>`;
+  }
+
+  const isLast = idx===total-1;
+  app.innerHTML=`<div class="card">
+    <div class="tagline">
+      <span class="tag ts">第${q.s}条 ${SEC[q.s]}</span>
+      <span class="tag ${q.t==='c'?'tc':'tf'}">${q.t==='c'?'选择题':'填空题'}</span>
+      <span class="tag ts">${qi+1}</span>
+    </div>
+    <div class="q">${esc(q.q).replace(/_{2,}/g,'<b>＿＿＿＿</b>')}</div>
+    ${body}
+    ${res}
+    <div class="nav">
+      <button class="ghost" id="btnPrev">上一题</button>
+      <button class="primary" id="btnNext">${r?(isLast?'看成绩':'下一题'):'跳过/下一题'}</button>
+    </div>
+  </div>`;
+
+  const f=$('fillIn');
+  if(f && !r){ f.addEventListener('keydown',e=>{ if(e.key==='Enter') submitFill(); }); }
+  const b=$('btnSubmit'); if(b) b.onclick=submitFill;
+  $('btnPrev').onclick=()=>{ if(idx>0){ idx--; draw(); } else alert('已经是第一题了'); };
+  $('btnNext').onclick=()=>{
+    if(!rec.has(qi)){ // 未作答直接跳过
+      if(isLast){ finish(); return; }
+      idx++; draw(); return;
+    }
+    if(isLast){ finish(); return; }
+    idx++; draw();
+  };
+}
+
+/* ---------- 作答 ---------- */
+app.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-pick]'); if(!btn) return;
+  const qi=order[idx], q=BANK[qi]; if(rec.has(qi)) return;
+  const pick=+btn.dataset.pick;
+  rec.set(qi,{ok:pick===q.a,pick,val:''});
+  paintCard(); draw();
+});
+
+function submitFill(){
+  const qi=order[idx], q=BANK[qi]; if(rec.has(qi)) return;
+  const el=$('fillIn'); const val=(el.value||'').trim();
+  if(!val){ alert('请先输入答案'); return; }
+  const ok=q.a.some(a=>norm(a)===norm(val));
+  rec.set(qi,{ok,pick:-1,val});
+  paintCard(); draw();
+}
+
+/* ---------- 成绩 ---------- */
+function finish(){
+  const total=order.length, doneN=order.filter(k=>rec.has(k)).length;
+  const okN=order.filter(k=>rec.get(k)&&rec.get(k).ok).length;
+  const rate=doneN?Math.round(okN/doneN*100):0;
+  app.innerHTML=`<div class="card"><div class="summary">
+    <div class="big">${rate}%</div>
+    <p style="color:#64748b;margin:6px 0 16px">共 ${total} 题 · 已答 ${doneN} 题 · 答对 ${okN} 题 · 答错 ${doneN-okN} 题</p>
+    <div class="nav" style="flex-direction:column">
+      <button class="primary" id="s1" style="padding:12px">重新开始（同一顺序）</button>
+      <button id="s2" style="padding:12px">只做错题</button>
+      <button id="s3" style="padding:12px">打开答题卡</button>
+    </div>
+    <p style="font-size:12.5px;color:#94a3b8;margin-top:14px">成绩不会自动保存，刷新页面即重置。</p>
+  </div></div>`;
+  $('s1').onclick=()=>{ rec.clear(); idx=0; paintCard(); draw(); };
+  $('s2').onclick=doWrong;
+  $('s3').onclick=openCard;
+}
+
+/* ---------- 答题卡 ---------- */
+const mask=$('mask'), grid=$('grid');
+function openCard(){ paintCard(); mask.classList.add('show'); }
+function closeCard(){ mask.classList.remove('show'); }
+function paintCard(){
+  grid.innerHTML=order.map((qi,i)=>{
+    const r=rec.get(qi);
+    let c='gi'; if(r) c+= r.ok?' right':' wrong'; if(i===idx) c+=' cur';
+    return `<div class="${c}" data-jump="${i}">${i+1}</div>`;
+  }).join('');
+}
+grid.addEventListener('click',e=>{
+  const cell=e.target.closest('[data-jump]'); if(!cell) return;
+  idx=+cell.dataset.jump; closeCard(); draw();
+});
+$('btnCard').onclick=openCard;
+$('btnClose').onclick=closeCard;
+mask.addEventListener('click',e=>{ if(e.target===mask) closeCard(); });
+
+function doWrong(){
+  const wrong=order.filter(k=>rec.has(k)&&!rec.get(k).ok);
+  if(!wrong.length){ alert('目前没有错题～'); return; }
+  wrong.forEach(k=>rec.delete(k));
+  setOrder(wrong); closeCard();
+}
+$('btnWrong').onclick=doWrong;
+
+/* ---------- 顶栏 ---------- */
+$('modeSeq').onclick=()=>setMode('seq');
+$('modeRand').onclick=()=>setMode('rand');
+$('btnReset').onclick=()=>{ if(confirm('重新开始？已作答记录会清空。')){ rec.clear(); idx=0; paintCard(); draw(); } };
+
+/* 启动 */
+setMode('seq');
+</script>
+</body>
+</html>
